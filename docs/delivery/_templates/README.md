@@ -24,7 +24,9 @@ delivery/2026-02-03-scheduled-publishing/
 ├── adr-0001-<slug>.md
 ├── snag-list.md
 ├── delivery-review.md
-└── designs/                    # clickable prototypes, if UI work
+└── designs/                    # link(s) to the Claude Design canvas, if UI work
 ```
+
+The `prd-pitch.md` in an increment folder is a snapshot of a brief mastered in Google Drive, and `designs/` points at a Claude Design canvas rather than storing files — both are shaping artefacts that live outside the repo. See the [shaping how-to](../../current-reality/development/shaping-with-claude.md).
 
 Not every increment needs every artefact — a pure refactor may have only a plan and a review. For a fully-worked example, see [`delivery/_archive/2026-02-03-scheduled-publishing/`](../_archive/2026-02-03-scheduled-publishing/).

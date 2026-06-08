@@ -1,6 +1,6 @@
 ---
 type: reality
-last-verified: 2026-05-26
+last-verified: 2026-06-08
 ---
 
 # Agentic Squad SDLC — A Playbook
@@ -32,13 +32,27 @@ Shape → Plan → Build → Review
 
 ### 1. Shape
 
-Write a pitch before touching implementation. It scopes a single meaningful product increment — enough to feel like progress, small enough to close in a cycle.
+Shaping gives a brief a shape we can argue with. It runs as its own small loop before any plan exists:
 
-Shape Up language is useful here: **appetite** (how much is this worth?), **must-haves** (what makes this increment real?), and a clear **won't-do list** (scope discipline is a first-class deliverable, not a constraint).
+```
+brief → discuss → prototype → (refine, loop)
+```
 
-The pitch is the document you review the delivery against. If it isn't written clearly enough to do that, it isn't ready. (Template: [`prd-pitch.md`](../../delivery/_templates/prd-pitch.md).)
+It happens on a deliberately non-technical surface, so the whole squad — not just the engineers — can drive it. The brief lives in **Google Drive** as a document; discussion happens in meetings and is recorded; prototyping happens in **Claude Design**. A shared Claude Project ties them together — pointed at the brief, the repo, and the squad's shaping conventions — so every chat starts shaped the same way. Keeping the brief in Drive rather than the repo is a deliberate trade for accessibility — but Drive stays the source of truth throughout: you can commit a **snapshot** into the repo at any point in the conversation (and always at the *Plan* handoff below), so a "how might we" discussion can run alongside the code. See the [shaping how-to](../development/shaping-with-claude.md) for the mechanics.
+
+**Write the brief.** Use the Shape Up shape: problem, **appetite** (how much is this worth?), solution in plain language, **must-have / won't-do**, how it lands, **rabbit holes**, open questions. (Template: [`prd-pitch.md`](../../delivery/_templates/prd-pitch.md).) The brief is the one artefact you actively maintain through shaping, and the document you'll later review the delivery against. If it isn't written clearly enough to do that, it isn't ready.
+
+**Spend the real time on Won't-do and Rabbit holes.** This is where the space actually gets its shape. Must-haves describe the increment; the won't-do list and the named rabbit holes are the constraints that stop the build sliding into the next product. Scope discipline is a first-class deliverable, not a constraint — under-investing here is what lets an increment balloon.
+
+**Discuss, then mine — don't write up notes.** Talk the brief through and record it. Drop the transcript and the current brief into the project and have the agent fold the refinements back into the brief, keeping its structure. The transcript is the raw material; the brief is the only thing that gets updated. Nobody hand-writes meeting notes.
+
+**Prototype to pressure-test the solution.** Explore 2–3 directions for the solution in Claude Design, staying inside Won't-do. A design canvas is more natural than hand-built HTML for non-technical teammates and still fully legible to engineers, so anyone on the squad can play designer. Work journey-first, then converge on one direction and take it to high fidelity — shaping produces a ready-to-build design, not a sketch the plan has to fill in. See the [Design note](#design-note) for the two-pass discipline.
+
+There are no gates or sign-offs *inside* the shaping loop — it's just the squad talking. The gate comes at the boundary: shaping ends when the brief and a high-fidelity design are solid enough to plan against.
 
 ### 2. Plan
+
+**This is the deliberate point of deviation — where shaping hands off to delivery and the surface changes.** Shaping is conversational and lives on the Drive / Design / Project surface; from here on, work moves into the repo and the documented execution discipline applies. At the handoff we capture a snapshot of the shaped brief into the increment folder as `prd-pitch.md` — the same kind of snapshot we can take at any earlier point — so the plan has a versioned, in-repo reference to build against. The Google Doc stays the master; the committed copy carries a link and version back to it in its front matter. Everything downstream — the plan, the phase gates, the snag list, the local-review rule, ADRs, and close-out — is the heavier method we deliberately keep rather than staying in conversation.
 
 Convert the pitch into a phased implementation plan in a markdown doc before any code is written. The plan answers:
 
@@ -97,12 +111,14 @@ Tick the checklist on the task — written in detail before implementation start
 
 ### Design note
 
-For UI work, the execution loop has an extra step between plan and implement: **a clickable prototype** (plain HTML is enough). Run it in two passes:
+For UI work, design happens in **Claude Design** — a canvas any squad member can drive and engineers can still read directly — not hand-built HTML. Design is part of shaping; both passes complete before technical planning:
 
-1. **Journey-level first.** Skeleton screens that establish the flow and key states — no detailed styling. The goal is a design light enough to review at the structural level; a fully-formed concept makes it hard to see and challenge the journey underneath the detail.
-2. **Detail pass.** Once the journey is stable, revisit each step in high fidelity, reviewed on a shareable preview URL.
+1. **Journey-level first.** Skeleton directions that establish the flow and key states — no detailed styling. The goal is a design light enough to review at the structural level; a fully-formed concept makes it hard to see and challenge the journey underneath the detail. Explore 2–3 directions here.
+2. **Detail pass.** Once the journey is stable, converge on one direction and take it to high fidelity, reviewed on a shareable preview. Shaping isn't done until the design is detailed and ready to build against.
 
-The mistake to avoid: arriving at review with a finished-looking design when the journey itself is still unresolved. Detail commands attention; it does not invite structural critique.
+High-fidelity designs are an *output* of shaping, not something deferred to execution. They can still move during implementation — a detail proves awkward to build, a state was missed — but they reach the plan ready to go, not as open questions.
+
+The mistake to avoid cuts both ways: arriving with finished-looking detail while the journey is still unresolved (detail commands attention; it doesn't invite structural critique), or handing the plan a rough sketch and discovering the real design decisions during build.
 
 ---
 
