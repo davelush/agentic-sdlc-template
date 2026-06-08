@@ -12,7 +12,7 @@ How the system, the product, and our way of working actually are **today**. Unli
 - [`practices/`](./practices/playbook.md) — the playbook: how we work with the agent
 - [`architecture/`](./architecture/README.md) — how the system works now
 - [`decisions/`](./decisions/README.md) — the central ADR log (ADRs graduate here on increment close)
-- `development/` — end-to-end how-to recipes (once you add them)
+- `development/` — end-to-end how-to recipes, e.g. [shaping with Claude](./development/shaping-with-claude.md)
 
 ## Anti-rot principles
 

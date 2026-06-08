@@ -24,6 +24,8 @@ Work we are actively delivering. One folder per increment, named `YYYY-mm-dd-<na
 - `YYYY-mm-dd-<name>/` — the active increment's artefacts
 - `_archive/` — closed increments, kept as the permanent process record
 
+**Some artefacts are mastered outside the repo.** Shaping happens on a more accessible surface than git — the brief lives in Google Drive and design in a Claude Design canvas, so the whole squad can drive them (see the [shaping how-to](./current-reality/development/shaping-with-claude.md)). Drive stays the source of truth for the brief; we commit a point-in-time **snapshot** into the increment folder as `prd-pitch.md` whenever it helps to reason about the brief alongside the code — and always at the Plan handoff. The snapshot carries a link and version back to its Drive master in its front matter, so *location still tells you state*: a committed `prd-pitch.md` is a captured snapshot, not the living brief.
+
 ### `current-reality/` — the living truth
 How the system, the product, and our way of working actually are **today**: architecture, decisions, practices, and (once you add them) development how-tos. This area is directly editable — not everything here came from an increment.
 - `practices/` — the [playbook](./current-reality/practices/playbook.md): how we work with the agent

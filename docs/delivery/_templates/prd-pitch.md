@@ -1,11 +1,17 @@
 ---
 type: process
+mastered-in: google-drive
+drive-link: <url of the Google Doc that masters this brief>
+doc-version: <Drive revision label this snapshot was taken from>
+snapshot-date: YYYY-MM-DD
 last-verified: YYYY-MM-DD
 ---
 
 # Shape Up Brief: <increment name>
 
 **Product:** <product / surface area>
+
+> **Mastered in Google Drive.** This file is a point-in-time *snapshot* of the brief, committed so it can sit alongside the code in `delivery/`. The living brief is the Google Doc linked in the front matter — edit there, not here, then re-snapshot (filling in `doc-version` and `snapshot-date`). See the [shaping how-to](../../current-reality/development/shaping-with-claude.md).
 
 ## 1. Problem
 
